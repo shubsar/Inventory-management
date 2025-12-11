@@ -4,19 +4,17 @@ import ProductModel from "../models/product.model.js";
 export default class ProductController {
   getProducts(req, res, next) {
     let products = ProductModel.get();
-    console.log(products);
-    console.log(path.resolve());
-    return res.render("products", { products: products });
+    return res.render("products", { products: products,userEmail:req.session.userEmail });
   }
   getAddForm(req, res, next) {
-    return res.render("new-product", { errorMessage: null });
+    return res.render("new-product", { errorMessage: null,userEmail:req.session.userEmail });
   }
   addNewProduct(req, res, next) {
     const{name,desc,price}=req.body;
     const imageUrl="/images/"+req.file.filename;
     ProductModel.add(name,desc,price,imageUrl);
     let products = ProductModel.get();
-    return res.render("products", { products: products });
+    return res.render("products", { products: products ,userEmail:req.session.userEmail});
   }
 
   getUpdateProductView(req, res, next) {
@@ -37,7 +35,7 @@ export default class ProductController {
   postUpdateProduct(req,res,next){
     ProductModel.update(req.body);
     var products = ProductModel.get();
-    return res.render("products", { products: products });
+    return res.render("products", { products: products,userEmail:req.session.userEmail });
 
   }
   getDeleteProduct(req,res){
@@ -49,6 +47,6 @@ export default class ProductController {
     }
     ProductModel.delete(id);
     var products = ProductModel.get();
-    return res.render("products", { products: products });
+    return res.render("products", { products: products,userEmail:req.session.userEmail });
   }
 }
